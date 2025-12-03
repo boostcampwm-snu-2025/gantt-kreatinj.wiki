@@ -26,7 +26,7 @@ e.g. 프로젝트 매니저
 - 수정 내용 표기
 - ~주요 날짜 마킹~
 
-# Sketch
+# 스케치
 
 ![연습장-70](https://github.com/user-attachments/assets/5c95f754-4c9e-49d6-a99f-5439a878c3ef)
 
