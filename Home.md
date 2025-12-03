@@ -58,3 +58,36 @@ Feature: 간트 차트 일정 수정
     Then 일정의 시작일과 종료일이 업데이트된다
     And 수정 기록이 남는다
 ```
+
+# SDD
+
+| 바뀌는 것   | 타입                     |
+| ----------- | ------------------------ |
+| 일정 시작일 | Date                     |
+| 일정 종료일 | Date                     |
+| 수정 기록   | List<ModificationRecord> |
+
+# UML
+
+```mermaid
+classDiagram
+    class GanttChart {
+        +List<Schedule> schedules
+        +moveSchedule(scheduleId: String, newStartDate: Date, newEndDate: Date): void
+        +resizeSchedule(scheduleId: String, newStartDate: Date, newEndDate: Date): void
+    }
+    class Schedule {
+        +String id
+        +String title
+        +Date startDate
+        +Date endDate
+        +List<ModificationRecord> modificationRecords
+    }
+    class ModificationRecord {
+        +Date modificationDate
+        +String modifiedBy
+        +String changeDescription
+    }
+    GanttChart "1" o-- "*" Schedule : contains
+    Schedule "1" o-- "*" ModificationRecord : has
+```
