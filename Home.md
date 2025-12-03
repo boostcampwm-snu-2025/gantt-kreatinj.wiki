@@ -73,8 +73,8 @@ Feature: 간트 차트 일정 수정
 classDiagram
     class GanttChart {
         +List~Schedule~ schedules
-        +moveSchedule(scheduleId: String, newStartDate: Date, newEndDate: Date): void
-        +resizeSchedule(scheduleId: String, newStartDate: Date, newEndDate: Date): void
+        +moveSchedule(scheduleId: String, newStartDate: Date, newEndDate: Date) void
+        +resizeSchedule(scheduleId: String, newStartDate: Date, newEndDate: Date) void
     }
     class Schedule {
         +String id
