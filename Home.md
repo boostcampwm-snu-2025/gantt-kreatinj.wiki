@@ -61,18 +61,18 @@ Feature: 간트 차트 일정 수정
 
 # SDD
 
-| 바뀌는 것   | 타입                     |
-| ----------- | ------------------------ |
-| 일정 시작일 | Date                     |
-| 일정 종료일 | Date                     |
-| 수정 기록   | List<ModificationRecord> |
+| 바뀌는 것   | 타입                       |
+| ----------- | -------------------------- |
+| 일정 시작일 | Date                       |
+| 일정 종료일 | Date                       |
+| 수정 기록   | List< ModificationRecord > |
 
 # UML
 
 ```mermaid
 classDiagram
     class GanttChart {
-        +List<Schedule> schedules
+        +List< Schedule > schedules
         +moveSchedule(scheduleId: String, newStartDate: Date, newEndDate: Date): void
         +resizeSchedule(scheduleId: String, newStartDate: Date, newEndDate: Date): void
     }
@@ -81,7 +81,7 @@ classDiagram
         +String title
         +Date startDate
         +Date endDate
-        +List<ModificationRecord> modificationRecords
+        +List< ModificationRecord > modificationRecords
     }
     class ModificationRecord {
         +Date modificationDate
