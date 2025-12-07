@@ -28,12 +28,12 @@ e.g. 프로젝트 매니저
 
 # 스케치
 
-![연습장-70](https://github.com/user-attachments/assets/5c95f754-4c9e-49d6-a99f-5439a878c3ef)
+![view1&view2](/images/view1_view2.png)
 
 첫번째 뷰: 간트 차트 전체 뷰
 두번째 뷰: 마우스 인터렉션이 가능한 위치 표시
 
-![연습장-71](https://github.com/user-attachments/assets/3ee23e58-859c-46cf-8408-f4224384a4a1)
+![view3&view4](/images/view3_view4.png)
 
 세번째 뷰: 기간 변경 예시
 네번째 뷰: 일정 이동 예시
