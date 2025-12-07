@@ -28,12 +28,12 @@ e.g. 프로젝트 매니저
 
 # 스케치
 
-![view1&view2](/images/view1_view2.png)
+![view1&view2](https://raw.githubusercontent.com/wiki/boostcampwm-snu-2025/gantt-kreatinj/images/view1_view2.png)
 
 첫번째 뷰: 간트 차트 전체 뷰
 두번째 뷰: 마우스 인터렉션이 가능한 위치 표시
 
-![view3&view4](/images/view3_view4.png)
+![view3&view4](https://raw.githubusercontent.com/wiki/boostcampwm-snu-2025/gantt-kreatinj/images/view3_view4.png)
 
 세번째 뷰: 기간 변경 예시
 네번째 뷰: 일정 이동 예시
