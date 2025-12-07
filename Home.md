@@ -41,31 +41,45 @@ e.g. 프로젝트 매니저
 # BDD
 
 ```gherkin
+Feature: 간트 차트 일정 추가
+  As a 프로젝트 매니저
+  I want to 쉽게 간트 차트 일정을 추가한다
+  So that 일정을 쉽게 등록할 수 있다
+
+  Scenario: 일정 추가
+    Given 간트 차트가 표시되어 있다
+    When 빈 날짜 영역을 클릭한다
+    Then 새로운 일정이 해당 날짜에 추가된다
+    And 수정(추가) 기록이 남는다
+
 Feature: 간트 차트 일정 수정
   As a 프로젝트 매니저
-  I want to 쉽게 간트 차트 일정을 수정할 수 있다
-  So that 일정 변경이 잦은 프로젝트를 효율적으로 관리할 수 있다
+  I want to 쉽게 간트 차트 일정을 수정한다
+  So that 일정을 쉽게 변경할 수 있다
 
   Scenario: 일정 이동
     Given 간트 차트에 일정이 표시되어 있다
-    When 사용자가 일정을 드래그 앤 드롭하여 새로운 날짜로 이동한다
+    When 일정을 드래그 앤 드롭하여 새로운 날짜로 이동한다
     Then 일정이 새로운 날짜로 업데이트된다
     And 수정 기록이 남는다
 
   Scenario: 기간 변경
     Given 간트 차트에 일정이 표시되어 있다
-    When 사용자가 일정의 좌우 모서리를 드래그하여 기간을 변경한다
-    Then 일정의 시작일과 종료일이 업데이트된다
+    When 일정의 좌우 모서리를 드래그하여 기간을 변경한다
+    Then 일정의 시작일 또는 종료일이 업데이트된다
     And 수정 기록이 남는다
 ```
 
 # SDD
 
-| 바뀌는 것   | 타입                       |
-| ----------- | -------------------------- |
-| 일정 시작일 | Date                       |
-| 일정 종료일 | Date                       |
-| 수정 기록   | List\<ModificationRecord\> |
+| 바뀌는 것      | 타입                       |
+| -------------- | -------------------------- |
+| 일정 ID        | String                     |
+| 일정 시작일    | Date                       |
+| 일정 종료일    | Date                       |
+| 일정 수정 기록 | List\<ModificationRecord\> |
+| 수정 시각      | Date                       |
+| 수정 내용      | String                     |
 
 # UML
 
@@ -73,19 +87,18 @@ Feature: 간트 차트 일정 수정
 classDiagram
     class GanttChart {
         +List~Schedule~ schedules
+        +addSchedule(startDate: Date, endDate: Date) void
         +moveSchedule(scheduleId: String, newStartDate: Date, newEndDate: Date) void
         +resizeSchedule(scheduleId: String, newStartDate: Date, newEndDate: Date) void
     }
     class Schedule {
         +String id
-        +String title
         +Date startDate
         +Date endDate
         +List~ModificationRecord~ modificationRecords
     }
     class ModificationRecord {
         +Date modificationDate
-        +String modifiedBy
         +String changeDescription
     }
     GanttChart "1" o-- "*" Schedule : contains
